@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Study 3 실험 계획</title>
+<style>
+  :root{
+    --navy:#1b2a4a; --navy-l:#2f4878; --ink:#1a1a1a; --mute:#6b7280;
+    --line:#e3e6eb; --bg:#f7f8fa; --card:#fff;
+    --ok:#1f7a4d; --ok-bg:#e8f5ee;
+    --warn:#9a6700; --warn-bg:#fdf6e3;
+    --hot:#9b2226; --hot-bg:#fcecec;
+    --accent-bg:#eef2f9;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Pretendard","Malgun Gothic","Apple SD Gothic Neo",sans-serif;
+    font-size:15.5px;line-height:1.72;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1020px;margin:0 auto;padding:0 22px}
+
+  header{background:var(--navy);color:#fff;padding:30px 0 26px}
+  header h1{margin:0 0 5px;font-size:25px;letter-spacing:-.4px;font-weight:700}
+  header .sub{opacity:.82;font-size:14.5px}
+  header .meta{margin-top:15px;display:flex;gap:9px;flex-wrap:wrap}
+  header .meta span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);
+    padding:4px 11px;border-radius:999px;font-size:12.5px}
+
+  nav{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line);
+      box-shadow:0 1px 3px rgba(0,0,0,.04)}
+  nav .tabs{display:flex;flex-wrap:wrap;gap:2px}
+  nav button{border:0;background:none;font:inherit;font-size:14px;color:var(--mute);
+    padding:14px 16px;cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap}
+  nav button:hover{color:var(--navy);background:var(--accent-bg)}
+  nav button.on{color:var(--navy);border-bottom-color:var(--navy);font-weight:700}
+  nav button .n{font-size:11.5px;color:#9aa1ad;margin-right:5px;font-variant-numeric:tabular-nums}
+  nav button.on .n{color:var(--navy-l)}
+
+  main{padding:28px 0 90px}
+  section[hidden]{display:none}
+  h2{font-size:21px;margin:0 0 22px;letter-spacing:-.3px}
+  h3{font-size:16.5px;margin:30px 0 10px;padding-left:11px;border-left:4px solid var(--navy)}
+  h3:first-of-type{margin-top:4px}
+  h4{font-size:14.5px;margin:20px 0 7px;color:var(--navy-l)}
+  p{margin:9px 0}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:13px 0}
+
+  table{border-collapse:collapse;width:100%;margin:12px 0;font-size:14px;background:var(--card)}
+  th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+  th{background:var(--accent-bg);font-weight:600;color:var(--navy)}
+  td.c,th.c{text-align:center}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+  tbody tr:hover{background:#fafbfc}
+
+  .tag{display:inline-block;font-size:11.5px;padding:2px 8px;border-radius:5px;font-weight:600;white-space:nowrap}
+  .t-ok{background:var(--ok-bg);color:var(--ok)}
+  .t-warn{background:var(--warn-bg);color:var(--warn)}
+  .t-hot{background:var(--hot-bg);color:var(--hot)}
+  .t-mute{background:#eef0f3;color:#5b6472}
+
+  .note{border-left:4px solid var(--navy-l);background:var(--accent-bg);padding:12px 16px;
+        border-radius:0 8px 8px 0;margin:13px 0;font-size:14.3px}
+  .note.hot{border-left-color:var(--hot);background:var(--hot-bg)}
+  .note b{color:var(--navy)} .note.hot b{color:var(--hot)}
+
+  ul,ol{margin:9px 0;padding-left:22px} li{margin:5px 0}
+  code{background:#f0f2f5;padding:1.5px 6px;border-radius:4px;font-size:13px;
+       font-family:"SF Mono",Consolas,monospace}
+
+  .kpi{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+  .kpi div{flex:1 1 140px;background:var(--card);border:1px solid var(--line);border-radius:9px;padding:13px 15px}
+  .kpi .v{font-size:21px;font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums;line-height:1.3}
+  .kpi .l{font-size:12.5px;color:var(--mute);margin-top:2px}
+
+  .hud{background:#10151f;color:#dfe6f0;border-radius:9px;padding:16px 19px;margin:12px 0;
+       font-family:"SF Mono",Consolas,monospace;font-size:13.5px;line-height:1.95}
+  .hud .hl{color:#ffd166;font-weight:700}
+  .hud .dim{color:#7f8da3}
+  .hud .g{color:#7fd1a4}
+
+  footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--mute);font-size:13px;background:var(--card)}
+
+  @media print{
+    nav{display:none} section[hidden]{display:block!important}
+    header{background:#fff;color:#000;border-bottom:2px solid #000}
+    section{page-break-before:always}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <h1>Study 3 실험 계획</h1>
+    <div class="sub">장면마다 바뀌는 마이크로제스처 세트의 사용성과 작업 부하 측정</div>
+    <div class="meta">
+      <span>Within-subjects · 2조건</span>
+      <span>n = 20</span>
+      <span>시나리오 3 × 물체 3</span>
+      <span>프롬프트 54회/조건</span>
+      <span>약 105분/세션</span>
+    </div>
+  </div>
+</header>
+
+<nav>
+  <div class="wrap">
+    <div class="tabs" id="tabs">
+      <button class="on" data-t="s1"><span class="n">01</span>실험 목적</button>
+      <button data-t="s2"><span class="n">02</span>실험 구성</button>
+      <button data-t="s3"><span class="n">03</span>과제</button>
+      <button data-t="s4"><span class="n">04</span>절차</button>
+      <button data-t="s5"><span class="n">05</span>측정값</button>
+      <button data-t="s6"><span class="n">06</span>분석</button>
+      <button data-t="s7"><span class="n">07</span>참가자 · 윤리</button>
+      <button data-t="s8"><span class="n">08</span>미결 사항</button>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<!-- 01 실험 목적 -->
+<section id="s1">
+  <h2>실험 목적</h2>
+
+  <h3>무엇을 측정하는가</h3>
+  <p>물체를 쥐고 작업하는 동안, <b>장면마다 제공되는 마이크로제스처 세트가 바뀌는 입력 방식</b>을 고정 어휘와 비교해 사용성과 작업 부하를 측정한다.</p>
+
+  <table>
+    <thead><tr><th style="width:22%"></th><th>Adaptive (제안)</th><th>Fixed (기준)</th></tr></thead>
+    <tbody>
+      <tr><th>신체적 부담</th><td><b>낮다</b> — 그 파지에서 가능한 제스처만 제공</td><td>높다 — 불안정하거나 작업을 방해하는 제스처가 섞임</td></tr>
+      <tr><th>인지적 부담</th><td>높을 수 있다 — 무엇이 가능한지 계속 알아야 함</td><td><b>낮다</b> — 항상 같음</td></tr>
+    </tbody>
+  </table>
+
+  <p>본 연구는 <b>범례형 HUD로 명령–제스처 대응을 항상 표시</b>한다. 두 조건 모두 기억이 불필요해지고, 인지 비용은 <b>탐색 시간</b>으로 전이된다. 전이의 크기를 재는 것이 핵심이다.</p>
+
+  <h3>Research Claim</h3>
+  <div class="note">
+    시각 범례가 기억 부담을 제거하므로, 세트가 장면마다 바뀌어도 <b>인지 부하와 전체 사용성은 고정 어휘에 비열등하다.</b> 비용은 탐색 시간으로 전이되지만 그 크기는 작고 주 과제 수행을 저해하지 않는다. 대신 <b>신체적 부하와 명령 성공률에서 이득이 있다.</b>
+  </div>
+
+  <h3>Research Question</h3>
+  <table>
+    <thead><tr><th class="c" style="width:9%">RQ</th><th>질문</th><th style="width:20%">대응 가설</th></tr></thead>
+    <tbody>
+      <tr><td class="c"><b>RQ1</b></td><td>바뀌는 세트는 고정 어휘에 비해 <b>신체적 부하와 명령 수행</b>에서 이득이 있는가?</td><td>H1 · H2</td></tr>
+      <tr><td class="c"><b>RQ2</b></td><td>그 이득은 <b>인지 부하와 전체 사용성의 손실 없이</b> 얻어지는가?</td><td>H3 · H4 · H5</td></tr>
+      <tr><td class="c"><b>RQ3</b></td><td>시각 범례가 비용을 상쇄한다면 <b>그 비용은 어디로 가는가?</b></td><td>M1 · M2 · M3</td></tr>
+    </tbody>
+  </table>
+
+  <h3>가설</h3>
+  <table>
+    <thead><tr><th class="c" style="width:7%"></th><th style="width:28%">가설</th><th class="c" style="width:12%">종류</th><th style="width:28%">지표</th><th>기준</th></tr></thead>
+    <tbody>
+      <tr><td class="c"><b>H1</b></td><td>신체적 부하가 낮다</td><td class="c"><span class="tag t-ok">우월</span></td><td>TLX Physical Demand</td><td>단측</td></tr>
+      <tr><td class="c"><b>H2</b></td><td>명령을 더 잘 낼 수 있다</td><td class="c"><span class="tag t-ok">우월</span></td><td>명령 성공률</td><td>단측</td></tr>
+      <tr><td class="c"><b>H3</b></td><td>인지적 부하가 비열등하다</td><td class="c"><span class="tag t-warn">비열등</span></td><td>TLX Mental Demand</td><td>Δ = 10 (0–100)</td></tr>
+      <tr><td class="c"><b>H4</b></td><td>전체 사용성이 비열등하다</td><td class="c"><span class="tag t-warn">비열등</span></td><td>SUS</td><td>Δ = 8</td></tr>
+      <tr><td class="c"><b>H5</b></td><td>느리지 않다</td><td class="c"><span class="tag t-warn">비열등</span></td><td>T<sub>total</sub> (프롬프트 → 확정)</td><td>Δ = 0.5 s <span class="tag t-hot">미결</span></td></tr>
+    </tbody>
+  </table>
+
+  <h4>검정 순서 — 고정 순서 게이트키핑</h4>
+  <div class="card">
+    <p><b>1단계 (우월, 순차)</b> &nbsp; H1 → H2. 앞이 통과할 때만 다음을 검정하므로 다중 보정 불필요</p>
+    <p><b>2단계 (비열등, Holm 보정)</b> &nbsp; H3 · H4 · H5. <b>H1이 통과해야 진입</b></p>
+  </div>
+  <div class="note hot">
+    <b>"유의차 없음"은 비열등이 아니다.</b> 단측 97.5% 신뢰구간 상한이 마진 안에 드는지로 판정한다.
+  </div>
+
+  <h3>기제 가설 <span class="tag t-mute">사전 등록 · 보조 분석</span></h3>
+  <table>
+    <thead><tr><th class="c" style="width:7%"></th><th style="width:20%"></th><th>내용</th></tr></thead>
+    <tbody>
+      <tr><td class="c"><b>M1</b></td><td>비용 전이</td>
+        <td>T1(프롬프트 → 첫 onset)의 <b>블록별 기울기</b>가 두 조건에서 다르다. Fixed는 블록이 진행되며 짧아지고(자동화), Adaptive는 유지된다</td></tr>
+      <tr><td class="c"><b>M2</b></td><td>외부화</td>
+        <td>매핑 회상 정확도는 Adaptive가 <b>낮지만</b>, TLX Mental Demand와 명령 성공률은 동등하다</td></tr>
+      <tr><td class="c"><b>M3</b></td><td>변경 유형</td>
+        <td><b>축 변경</b>(좌우→상하)이 <b>family 변경</b>(엄지 스와이프→물체 기울이기)보다 T1을 더 늘린다. family 변경은 Physical Demand에 영향을 준다</td></tr>
+    </tbody>
+  </table>
+  <div class="note">
+    <b>M1의 예측</b>
+    <table style="margin:10px 0 0">
+      <thead><tr><th style="width:20%"></th><th class="c">블록 1</th><th class="c">블록 3</th><th>해석</th></tr></thead>
+      <tbody>
+        <tr><th>Fixed</th><td class="c">길다</td><td class="c"><b>짧아짐</b></td><td>자동화 — 범례를 안 봐도 됨</td></tr>
+        <tr><th>Adaptive</th><td class="c">길다</td><td class="c"><b>유지</b></td><td>물체마다 매번 확인</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 02 실험 구성 -->
+<section id="s2" hidden>
+  <h2>실험 구성</h2>
+
+  <h3>조건</h3>
+  <table>
+    <thead><tr><th style="width:16%">조건</th><th style="width:26%">세트</th><th style="width:30%">매핑</th><th>HUD</th></tr></thead>
+    <tbody>
+      <tr><td><b>Adaptive</b></td>
+          <td><b>라이브 시스템이 파지마다 제안</b></td>
+          <td>역할 보존 규칙으로 런타임 배정</td>
+          <td>범례, 물체 전환 시 갱신</td></tr>
+      <tr><td><b>Fixed</b></td>
+          <td>고정 3제스처</td>
+          <td><code>재생 = 엄지 탭</code><br><code>이전 = 엄지 ←</code><br><code>다음 = 엄지 →</code><br>전 물체 동일</td>
+          <td><b>같은 형식의 범례</b>, 내용 불변</td></tr>
+      <tr><td><b>기준 블록</b></td>
+          <td>—</td><td>입력 없음 (음악만 재생)</td><td>없음</td></tr>
+    </tbody>
+  </table>
+
+  <h3>공정성 조건 <span class="tag t-hot">필수</span></h3>
+  <div class="card">
+    <ol>
+      <li><b>두 조건 모두 판정 세트를 자기 3개 제스처로 제한한다.</b> 고정 조건에 장면 세트를 적용하면 세트 밖이라 정의상 전부 거부된다</li>
+      <li><b>HUD는 두 조건에 동일한 형식</b>으로 준다. 빠지면 "적응형"과 "시각 피드백이 있음"이 교락된다</li>
+      <li><b>VLM 호출 지연은 T<sub>total</sub>에서 제외한다.</b> 물체를 쥐고 → 세트 확정 → 그다음에 프롬프트를 띄운다</li>
+    </ol>
+  </div>
+
+  <h3>변인</h3>
+  <h4>독립변인 (IV)</h4>
+  <table>
+    <thead><tr><th style="width:26%">변인</th><th style="width:24%">수준</th><th>비고</th></tr></thead>
+    <tbody>
+      <tr><td><b>명령 어휘 방식</b></td><td>Adaptive / Fixed</td><td>주 요인. 참가자 내</td></tr>
+      <tr><td>블록 (시나리오 순번)</td><td>1 / 2 / 3</td><td>학습 곡선 측정용 (M1)</td></tr>
+      <tr><td>물체 유형</td><td>C / X1 / X2 / X3 / Z</td><td><b>사후 분류</b> — 실제 제공된 세트로 판정</td></tr>
+      <tr><td>프롬프트 시점</td><td>작업 수행 중 / 완료 직후</td><td>물체당 각 3회</td></tr>
+    </tbody>
+  </table>
+
+  <h4>통제변인 (CV)</h4>
+  <table>
+    <thead><tr><th style="width:32%">동일하게 유지하는 것</th><th>값</th></tr></thead>
+    <tbody>
+      <tr><td>프롬프트 수와 명령 배분</td><td>물체당 6회 (재생 2 · 이전 2 · 다음 2), 조건당 54회 — 전 참가자 동일</td></tr>
+      <tr><td>프롬프트 시퀀스 구조</td><td>Seq1 / Seq2. 명령 개수와 삽입 지점은 동일, 순서만 다름</td></tr>
+      <tr><td>판정 세트 크기</td><td>양 조건 모두 3</td></tr>
+      <tr><td>HUD 형식</td><td>범례형, 상시 표시, 동일 레이아웃</td></tr>
+      <tr><td>작업 단계 수</td><td>물체당 3단계</td></tr>
+      <tr><td>물체와 물체 순서</td><td>참가자 내 두 조건에서 동일</td></tr>
+      <tr><td>인식기 파라미터</td><td>κ = .4, τ = .3, 판정 t<sub>0</sub>+1.0 s, 불응기 1 s</td></tr>
+      <tr><td>응답 시한</td><td>10초</td></tr>
+      <tr><td>음악 · 환경</td><td>동일 재생목록·음량, 동일 실험실·조명·작업대 배치·물체 초기 위치</td></tr>
+    </tbody>
+  </table>
+  <div class="note hot">
+    <b>통제할 수 없는 것</b> — 라이브 세트라 <b>참가자마다 제공 세트가 다를 수 있다.</b> 시행마다 실제 제공 세트를 기록하고 분석의 공변량·층으로 쓴다.
+  </div>
+
+  <h4>종속변인 (DV)</h4>
+  <p>→ <b>05 측정값</b> 탭</p>
+
+  <h3>설계와 배정</h3>
+  <div class="kpi">
+    <div><div class="v">Within-subjects</div><div class="l">1요인 2수준 + 기준 블록</div></div>
+    <div><div class="v">n = 20</div><div class="l">4셀 × 5명</div></div>
+    <div><div class="v">108회</div><div class="l">참가자당 프롬프트</div></div>
+    <div><div class="v">참가자 · 물체</div><div class="l">crossed random effect</div></div>
+  </div>
+  <table>
+    <thead><tr><th style="width:30%">항목</th><th>방식</th></tr></thead>
+    <tbody>
+      <tr><td>조건 순서 × 시퀀스</td><td>4셀 (Adaptive 먼저/나중 × Seq 배정) × 5명</td></tr>
+      <tr><td>시나리오 순서</td><td>3×3 라틴 방격. <b>참가자 내 두 조건에서는 동일 순서</b></td></tr>
+      <tr><td>학습 효과 통제</td><td>조건 순서 counterbalancing + 블록을 분석 요인으로 포함</td></tr>
+      <tr><td>피로 효과 통제</td><td>조건 사이 설문 구간을 휴식으로 활용. 세션 105분 상한</td></tr>
+    </tbody>
+  </table>
+  <div class="note">
+    <b>시퀀스를 둘로 나누는 이유</b> — 두 조건에 똑같은 프롬프트 순서를 쓰면 두 번째 조건에서 순서를 외워 탐색 행동이 사라진다. 구조는 같고 순서만 다른 Seq1/Seq2로 횟수는 동일하게 유지하면서 반복 노출을 피한다.
+  </div>
+</section>
+
+<!-- 03 과제 -->
+<section id="s3" hidden>
+  <h2>과제</h2>
+
+  <h3>이중 과제 구조</h3>
+  <table>
+    <thead><tr><th style="width:24%"></th><th>내용</th></tr></thead>
+    <tbody>
+      <tr><th>주 과제</th><td><b>물체를 사용하는 실제 작업.</b> 못 박기, 나사 조이기, 치수 재기 등</td></tr>
+      <tr><th>보조 인터페이스</th><td><b>음악 제어.</b> 재생/일시정지 · 이전 곡 · 다음 곡</td></tr>
+    </tbody>
+  </table>
+  <div class="note">
+    명령이 주 과제와 <b>독립</b>이라 이중 과제가 깨끗하고, <b>입력 없는 기준 블록이 성립</b>한다. 작업 지시 앱으로 하면 입력이 곧 과제 진행이라 기준 블록을 만들 수 없다.
+  </div>
+
+  <h3>명령 3개</h3>
+  <table>
+    <thead><tr><th style="width:32%">명령</th><th>제스처 역할</th></tr></thead>
+    <tbody>
+      <tr><td>재생 / 일시정지</td><td>탭</td></tr>
+      <tr><td>이전 곡</td><td>대칭 쌍 (−)</td></tr>
+      <tr><td>다음 곡</td><td>대칭 쌍 (+)</td></tr>
+    </tbody>
+  </table>
+  <p>명령이 4개 이상이면 장면에 따라 세트가 명령을 전부 공급하지 못하는 경우가 급격히 늘어난다. 3개로 고정한다.</p>
+
+  <h3>매핑 규칙 <span class="tag t-hot">사전 등록 대상</span></h3>
+  <p>라이브 세트를 쓰므로 매핑 <b>표</b>를 미리 등록할 수 없다. <b>결정론적 규칙</b>을 등록한다.</p>
+  <div class="card">
+    <ol>
+      <li><b>재생/일시정지</b> ← 탭. 엄지 탭 우선, 없으면 물체 탭</li>
+      <li><b>이전/다음</b> ← 대칭 쌍. <b>좌/우 우선</b>, 없으면 상/하. 1에서 고른 것과 <b>같은 family 우선</b>, 없으면 다른 family</li>
+      <li><b>폴백</b> — 탭이 없으면 원(circle)을 재생/일시정지에 배정</li>
+      <li><b>대칭 쌍이 없으면</b> 이전/다음을 <b>"이 물체에서는 불가"로 안내</b>한다. 비대칭 조합을 억지로 만들지 않는다</li>
+    </ol>
+  </div>
+
+  <h3>시나리오와 물체</h3>
+  <p>세 시나리오 모두 <b>단일 장소에서 이어지는 하나의 활동</b>이다. 시나리오당 물체 3개, 물체당 작업 단계 3개.</p>
+
+  <h4>S1 — 작업대: 선반 조립</h4>
+  <table>
+    <thead><tr><th style="width:17%">물체</th><th style="width:44%">작업 단계 3개</th><th>유형</th></tr></thead>
+    <tbody>
+      <tr><td>망치</td><td>못 3개를 목재에 박기 (못 1개 = 1단계)</td><td><span class="tag t-mute">C 통제</span></td></tr>
+      <tr><td><b>드라이버</b></td><td>나사 3개 조이기</td><td><span class="tag t-hot">X3 폴백 · 극단</span></td></tr>
+      <tr><td><b>자</b></td><td>3군데 치수 재고 연필로 표시</td><td><span class="tag t-warn">X1 축 변경</span></td></tr>
+    </tbody>
+  </table>
+
+  <h4>S2 — 욕실 → 현관: 외출 준비</h4>
+  <table>
+    <thead><tr><th style="width:17%">물체</th><th style="width:44%">작업 단계 3개</th><th>유형</th></tr></thead>
+    <tbody>
+      <tr><td><b>칫솔</b></td><td>지정된 표면 3곳 솔질</td><td><span class="tag t-warn">X2 family 변경</span></td></tr>
+      <tr><td>휴대폰</td><td>지정된 정보 3개 확인 (날씨 · 일정 · 메모)</td><td><span class="tag t-mute">C 통제</span></td></tr>
+      <tr><td><b>가방</b></td><td>물건 3개를 가방에 넣기</td><td><span class="tag t-warn">X1 축 변경</span></td></tr>
+    </tbody>
+  </table>
+
+  <h4>S3 — 거실: 보드게임 정리</h4>
+  <table>
+    <thead><tr><th style="width:17%">물체</th><th style="width:44%">작업 단계 3개</th><th>유형</th></tr></thead>
+    <tbody>
+      <tr><td><b>카드</b></td><td>카드를 3더미로 분류</td><td><span class="tag t-warn">X2 family 변경</span></td></tr>
+      <tr><td>규칙서</td><td>지정 항목 3개 찾아 확인</td><td><span class="tag t-mute">C 통제</span></td></tr>
+      <tr><td><b>부품 트레이</b></td><td>부품 3종을 트레이에 담아 옮기기</td><td><span class="tag t-hot">Z 명령 불가</span></td></tr>
+    </tbody>
+  </table>
+
+  <h4>물체 유형과 예상 매핑</h4>
+  <p>유형은 <b>실제 제공된 세트로 사후 판정</b>한다. 아래는 현재 예상이며 파일럿으로 확인한다.</p>
+  <table>
+    <thead><tr><th style="width:13%">물체</th><th class="c" style="width:7%">|S|</th><th style="width:26%">예상 Adaptive 매핑</th><th style="width:20%">Fixed에서 세트 밖</th><th class="c">유형</th></tr></thead>
+    <tbody>
+      <tr><td>망치</td><td class="c">11</td><td>탭 / ← / →</td><td>없음</td><td class="c"><span class="tag t-mute">C</span></td></tr>
+      <tr><td>드라이버</td><td class="c">5</td><td><b>물체 원 / 물체 ← / 물체 →</b></td><td><b>3개 전부</b></td><td class="c"><span class="tag t-hot">X3</span></td></tr>
+      <tr><td>자</td><td class="c">4</td><td>탭 / <b>↑ / ↓</b></td><td>←, →</td><td class="c"><span class="tag t-warn">X1</span></td></tr>
+      <tr><td>칫솔</td><td class="c">9</td><td>탭 / <b>물체 ← / 물체 →</b></td><td>←, →</td><td class="c"><span class="tag t-warn">X2</span></td></tr>
+      <tr><td>휴대폰</td><td class="c">12</td><td>탭 / ← / →</td><td>없음</td><td class="c"><span class="tag t-mute">C</span></td></tr>
+      <tr><td>가방</td><td class="c">5</td><td>탭 / <b>↑ / ↓</b></td><td>→</td><td class="c"><span class="tag t-warn">X1</span></td></tr>
+      <tr><td>카드</td><td class="c">8</td><td>탭 / <b>물체 ← / 물체 →</b></td><td>→</td><td class="c"><span class="tag t-warn">X2</span></td></tr>
+      <tr><td>규칙서</td><td class="c">7</td><td>탭 / ← / →</td><td>없음</td><td class="c"><span class="tag t-mute">C</span></td></tr>
+      <tr><td>부품 트레이</td><td class="c">3</td><td>탭 / <b>이전 · 다음 불가</b></td><td>←, →</td><td class="c"><span class="tag t-hot">Z</span></td></tr>
+    </tbody>
+  </table>
+  <p style="font-size:13.5px;color:var(--mute)">
+    <b>C</b> 통제(매핑 동일) · <b>X1</b> 축 변경 · <b>X2</b> family 변경 · <b>X3</b> 역할 폴백 · <b>Z</b> 명령 불가<br>
+    분포: C 3 · X1 2 · X2 2 · X3 1 · Z 1
+  </p>
+  <div class="note">
+    통제 물체 3개(망치 · 휴대폰 · 규칙서)는 두 조건의 매핑이 같다. <b>조작 점검용</b>이다 — 여기서 조건 차이가 나오면 측정이 오염된 것이다.
+  </div>
+
+  <h3>HUD — 범례형</h3>
+  <div class="hud">
+<span class="hl">♪ 다음 곡</span>              <span class="dim">← 프롬프트(강조)</span>
+<span class="dim">─────────────────────</span>
+[엄지 탭]   재생/일시정지
+[엄지 ←]    이전 곡
+<span class="g">[엄지 →]    다음 곡</span>
+  </div>
+  <ul>
+    <li><b>Adaptive</b> — 물체가 바뀌면 오른쪽 열이 갱신된다</li>
+    <li><b>Fixed</b> — 내용이 변하지 않는다</li>
+    <li><b>Z 물체</b> — "이전/다음 — 이 물체에서는 불가"로 표시</li>
+  </ul>
+  <p><b>상시 표시</b>한다. 요청 시 표시는 기억 부담을 다시 집어넣는 셈이라 본 연구의 전제와 어긋난다. 범례 응시 횟수를 셀 수 없으므로 <b>T1이 유일한 탐색 지표</b>가 된다.</p>
+
+  <h3>동기 확보 장치</h3>
+  <div class="card">
+    <ol>
+      <li><b>실제 음악이 반응해야 한다.</b> 다음 곡 명령이 성공하면 곡이 실제로 바뀐다</li>
+      <li><b>작업도 검수 대상임을 명시한다.</b> "못이 똑바로 박혔는지, 측정이 정확한지도 확인합니다"</li>
+      <li><b>시한 10초</b>로 성공 · 실패가 명확한 시행이라는 인식을 준다</li>
+    </ol>
+  </div>
+</section>
+
+<!-- 04 절차 -->
+<section id="s4" hidden>
+  <h2>절차</h2>
+
+  <h3>프롬프트</h3>
+  <div class="kpi">
+    <div><div class="v">6회</div><div class="l">물체당</div></div>
+    <div><div class="v">18회</div><div class="l">시나리오당</div></div>
+    <div><div class="v">54회</div><div class="l">조건당</div></div>
+    <div><div class="v">108회</div><div class="l">참가자당</div></div>
+    <div><div class="v">10초</div><div class="l">응답 시한</div></div>
+  </div>
+  <table>
+    <thead><tr><th style="width:24%">항목</th><th>값</th></tr></thead>
+    <tbody>
+      <tr><td>배치 기준</td><td><b>작업 단계</b> (시간 아님)</td></tr>
+      <tr><td>물체당</td><td>6회 = 단계 3개 × 2회 (<b>단계 수행 중</b> 1 + <b>단계 완료 직후</b> 1)</td></tr>
+      <tr><td>명령 배분</td><td>재생/일시정지 2 · 이전 2 · 다음 2</td></tr>
+      <tr><td>응답 시한</td><td>10초. 내부 자유 재시도, 초과 시 실패 기록 후 진행</td></tr>
+    </tbody>
+  </table>
+  <div class="note">
+    <b>작업 단계에 묶는 이유</b> — 시간 기반이면 작업 속도에 따라 어떤 참가자는 못을 박는 도중에, 어떤 참가자는 쉬는 중에 프롬프트를 받는다. 작업 국면이 통제되지 않는다.
+  </div>
+
+  <h4>시퀀스 (물체당 슬롯 6개)</h4>
+  <table>
+    <thead><tr><th style="width:14%"></th><th class="c">1중</th><th class="c">1후</th><th class="c">2중</th><th class="c">2후</th><th class="c">3중</th><th class="c">3후</th></tr></thead>
+    <tbody>
+      <tr><th>Seq1</th><td class="c">다음</td><td class="c">재생</td><td class="c">이전</td><td class="c">다음</td><td class="c">재생</td><td class="c">이전</td></tr>
+      <tr><th>Seq2</th><td class="c">재생</td><td class="c">다음</td><td class="c">다음</td><td class="c">이전</td><td class="c">이전</td><td class="c">재생</td></tr>
+    </tbody>
+  </table>
+  <p>둘 다 명령별 2회이고, "중"과 "후"에 각 명령이 한 번씩 들어간다.</p>
+
+  <div class="note hot">
+    <b>소요 시간은 고정하지 않는다.</b> 작업 단계 수와 프롬프트 수를 고정하므로 소요 시간은 참가자마다 다르다. 이는 <b>주 과제 방해 지표</b>가 된다. 시나리오당 5분은 목표치다.
+  </div>
+
+  <h3>세션 <span class="tag t-mute">약 105분</span></h3>
+  <table>
+    <thead><tr><th class="c" style="width:6%">#</th><th style="width:30%">단계</th><th class="num" style="width:8%">분</th><th>내용</th></tr></thead>
+    <tbody>
+      <tr><td class="c">1</td><td>Introduction &amp; Consent</td><td class="num">10</td><td>연구 설명, 동의서, 인구통계 · 사전 경험 설문</td></tr>
+      <tr><td class="c">2</td><td>Calibration</td><td class="num">10</td><td>글래스 · Tap Strap 착용, 파지 검출 확인</td></tr>
+      <tr><td class="c">3</td><td>Training</td><td class="num">12</td><td>제스처 3종 학습, 조건별 매핑 설명, 연습 시행</td></tr>
+      <tr><td class="c">4</td><td><b>기준 블록</b></td><td class="num">5</td><td>S1을 제스처 입력 없이 수행</td></tr>
+      <tr><td class="c">5</td><td><b>조건 1</b></td><td class="num">18</td><td>S1 · S2 · S3 각 5분 + 시나리오별 TLX 1분</td></tr>
+      <tr><td class="c">6</td><td>Post-condition</td><td class="num">4</td><td>SUS + 매핑 회상 과제</td></tr>
+      <tr><td class="c">7</td><td><b>조건 2</b></td><td class="num">22</td><td>5–6과 동일</td></tr>
+      <tr><td class="c">8</td><td>Post-study &amp; Interview</td><td class="num">12</td><td>평정 → 선호 → 반구조화 인터뷰 (→ 05 탭)</td></tr>
+      <tr><td class="c">9</td><td>Debriefing</td><td class="num">12</td><td>보상 지급, 여유</td></tr>
+    </tbody>
+  </table>
+
+  <h3>장비</h3>
+  <table>
+    <thead><tr><th style="width:18%">구성</th><th>내용</th></tr></thead>
+    <tbody>
+      <tr><td>글래스</td><td>Rokid (카메라 + HUD)</td></tr>
+      <tr><td>손 장치</td><td>Tap Strap 2. <b>엄지 6채널로 전환</b> <span class="tag t-hot">미결</span></td></tr>
+      <tr><td>브레인</td><td>파지 검출 → Decisions API로 세트 판정</td></tr>
+      <tr><td>인식기</td><td>onset → 분류기 → 세트 판정 (κ .4, τ .3, 판정 t<sub>0</sub>+1.0 s, 불응기 1 s)</td></tr>
+      <tr><td>음악</td><td>PC에서 재생, 명령에 실제로 반응</td></tr>
+      <tr><td>로깅</td><td>프롬프트 시각, onset 시각, 확정 시각, 확정 명령, 제공 세트, 재시도 수</td></tr>
+    </tbody>
+  </table>
+
+  <h3>파일럿 <span class="tag t-hot">본 실험 전 필수</span></h3>
+  <p>참가자 4~6명 + 시스템 측정.</p>
+  <table>
+    <thead><tr><th class="c" style="width:5%">#</th><th style="width:22%">확인 항목</th><th style="width:34%">방법</th><th>결정되는 것</th></tr></thead>
+    <tbody>
+      <tr><td class="c">1</td><td><b>VLM 호출 지연</b></td><td>물체 9개 × 10회 호출, 지연 분포 기록</td><td>물체 교체 시간, 시나리오당 물체 3개 유지 가능 여부</td></tr>
+      <tr><td class="c">2</td><td><b>세트 안정성</b></td><td>같은 물체 · 같은 세팅에서 10회 호출, 칸별 뒤집힘 비율</td><td>불안정한 물체 교체 여부</td></tr>
+      <tr><td class="c">3</td><td>유형 분류 검증</td><td>실제 제공 세트로 C/X/Z 판정</td><td>물체 구성 확정</td></tr>
+      <tr><td class="c">4</td><td>σ<sub>d</sub> 추정</td><td>TLX · SUS · T<sub>total</sub></td><td><b>비열등 마진 확정</b></td></tr>
+      <tr><td class="c">5</td><td>과제 소요 시간</td><td>시나리오별 실측</td><td>5분 목표 조정</td></tr>
+      <tr><td class="c">6</td><td>10초 시한 적정성</td><td>시한 초과율</td><td>시한 조정</td></tr>
+    </tbody>
+  </table>
+  <div class="note hot">
+    <b>마진은 사전 등록 후 변경할 수 없다.</b> σ를 모르면 마진도 n도 정할 수 없다.
+  </div>
+</section>
+
+<!-- 05 측정값 -->
+<section id="s5" hidden>
+  <h2>측정값</h2>
+
+  <h3>주 지표</h3>
+  <table>
+    <thead><tr><th style="width:20%">지표</th><th style="width:38%">조작적 정의</th><th style="width:18%">수집 시점</th><th class="c">대응</th></tr></thead>
+    <tbody>
+      <tr><td><b>TLX Physical</b></td><td>raw TLX 6문항 중 Physical Demand (0–100, 가중 절차 생략)</td><td><b>시나리오마다</b> (조건당 3회)</td><td class="c">H1</td></tr>
+      <tr><td><b>TLX Mental</b></td><td>raw TLX 중 Mental Demand</td><td>시나리오마다</td><td class="c">H3</td></tr>
+      <tr><td><b>명령 성공률</b></td><td><b>분모 = 프롬프트 수.</b> 10초 내 의도한 명령이 확정된 비율</td><td>시행</td><td class="c">H2</td></tr>
+      <tr><td><b>SUS</b></td><td>10문항 표준 척도</td><td>조건당 1회</td><td class="c">H4</td></tr>
+      <tr><td><b>T<sub>total</sub></b></td><td>프롬프트 제시 → 최종 확정까지의 시간 (성공 시행)</td><td>시행</td><td class="c">H5</td></tr>
+    </tbody>
+  </table>
+  <div class="note hot">
+    <b>분모는 반드시 프롬프트 수다.</b> 시도 수를 분모로 하면 고정 조건에서 "물리적으로 못 해 포기한 경우"가 집계에서 빠져 고정 조건이 부당하게 좋아 보인다.
+  </div>
+  <p><b>TLX를 시나리오 단위로 받는 이유</b> — 조건당 1회만 받으면 9개 물체를 평균해 희석된다. 조건 간 매핑이 다른 물체는 일부뿐이다.</p>
+
+  <h3>시간 분해</h3>
+  <table>
+    <thead><tr><th class="c" style="width:12%"></th><th style="width:34%">구간</th><th>재는 것</th></tr></thead>
+    <tbody>
+      <tr><td class="c"><b>T1</b></td><td>프롬프트 → <b>첫 onset 트리거</b></td><td><b>탐색 · 결정</b> (인지 비용)</td></tr>
+      <tr><td class="c"><b>T2</b></td><td>첫 onset → 최종 확정</td><td>수행 + 판정(하한 ≈ 1.21 s) + 재시도 (신체 비용)</td></tr>
+      <tr><td class="c"><b>T<sub>total</sub></b></td><td>T1 + T2</td><td>순효과 (H5)</td></tr>
+      <tr><td class="c">재시도 수</td><td>확정 전 onset 수 − 1</td><td>신체 수행 난이도</td></tr>
+    </tbody>
+  </table>
+  <p><b>T1의 블록별 기울기(M1)가 비용 전이의 직접 증거다.</b></p>
+
+  <h3>부 지표</h3>
+  <table>
+    <thead><tr><th style="width:30%">지표</th><th>내용</th></tr></thead>
+    <tbody>
+      <tr><td>세트 밖 시도 횟수</td><td>멘탈 모델과 제공 세트의 불일치</td></tr>
+      <tr><td>건너뛰기 · 포기 횟수</td><td>고정 조건의 직접 비용</td></tr>
+      <tr><td><b>매핑 회상 과제</b></td><td>조건 종료 후 HUD 없이 물체별 매핑 질문. <b>Adaptive가 더 낮을 것으로 사전 등록</b> (M2)</td></tr>
+      <tr><td>주 과제 완료 시간</td><td><b>기준 블록 대비 증가분</b></td></tr>
+      <tr><td>작업 중 오확정</td><td>회/시간</td></tr>
+    </tbody>
+  </table>
+
+  <h3>종료 평가 <span class="tag t-mute">12분</span></h3>
+  <div class="card">
+    <ol>
+      <li>두 조건을 각각 <b>7점 척도 두 문항</b>으로 평정
+        <ul>
+          <li><b>Ease of use</b> — 쓰기 쉬웠는가</li>
+          <li><b>Usefulness</b> — 실제로 쓸 만한가</li>
+        </ul>
+      </li>
+      <li><b>선호 강제 선택</b> (A / B / 같음) + 확신도 (1–7)</li>
+      <li>반구조화 인터뷰 — 두 조건의 차이를 언제 느꼈는지, 어떤 물체에서 어려웠는지, 명령을 줄 수 없다는 안내를 어떻게 받아들였는지</li>
+      <li><b>오디오 · 비디오를 녹화하고 전사</b>한다</li>
+    </ol>
+  </div>
+  <p><b>평정은 인터뷰 전에 받는다.</b> 인터뷰에서 말한 내용이 평정에 영향을 주지 않도록.</p>
+
+  <h3>탐색 분석 대상</h3>
+  <p>유형별(C / X1 / X2 / X3 / Z), 수행 중 vs 완료 직후, 명령 종류별, 시나리오별, 인식 오류율 공변량.</p>
+  <div class="note">
+    <b>Z · X3(트레이 · 드라이버)은 주 지표에서 제외</b>하고 별도 절로 보고한다. 주 지표는 <b>7물체 42프롬프트</b>로 계산한다(사전 등록). Z에서는 Adaptive가 "불가"를 안내하고 Fixed는 시도 후 실패하므로, 어느 쪽이 덜 불쾌한가를 TLX Frustration과 자유 응답으로 본다.
+  </div>
+</section>
+
+<!-- 06 분석 -->
+<section id="s6" hidden>
+  <h2>분석</h2>
+
+  <h3>정량 분석</h3>
+  <table>
+    <thead><tr><th style="width:24%">지표</th><th>방법</th></tr></thead>
+    <tbody>
+      <tr><td>TLX · SUS</td><td>Wilcoxon signed-rank 또는 paired t. <b>비열등은 단측 97.5% CI 상한이 마진 안에 드는지</b>로 판정</td></tr>
+      <tr><td>명령 성공률</td><td>혼합효과 로지스틱. <b>참가자 · 물체 crossed random intercept</b>, 고정효과 = 조건 + 블록 + 유형</td></tr>
+      <tr><td>T1 · T<sub>total</sub></td><td>log 변환 선형 혼합효과. <b>조건 × 블록 상호작용</b> 포함</td></tr>
+      <tr><td>공통</td><td>효과 크기(r<sub>rb</sub> 또는 d<sub>z</sub>)와 95% bootstrap CI를 <b>항상 병기</b></td></tr>
+    </tbody>
+  </table>
+
+  <h4>다중 비교 보정</h4>
+  <ul>
+    <li>1단계(H1 → H2)는 <b>고정 순서 게이트키핑</b>이라 보정 불필요</li>
+    <li>2단계(H3 · H4 · H5)는 <b>Holm 보정</b></li>
+    <li>탐색 분석은 BH 보정</li>
+  </ul>
+
+  <h3>사전 등록 (OSF)</h3>
+  <div class="card">
+    가설과 검정 순서 · 비열등 마진과 근거 · 매핑 규칙 · Z 제외 · 회상 방향 · 제외 기준 · 자유 응답 코딩 범주
+  </div>
+
+  <h3>정성 분석 — 자유 응답 코딩 범주 <span class="tag t-hot">사전 등록</span></h3>
+  <p>전사한 인터뷰와 자유 응답을 아래 네 범주를 초기 틀로 삼아 코딩한다. 귀납적으로 추가되는 범주는 별도로 기록한다.</p>
+  <table>
+    <thead><tr><th class="c" style="width:7%"></th><th style="width:26%">범주</th><th>내용</th></tr></thead>
+    <tbody>
+      <tr><td class="c"><b>Q1</b></td><td><b>초기 혼란 → 적응</b></td>
+        <td>처음에는 혼란스러웠다가 몇 분 뒤 익숙해지는 변화. M1(블록별 T1 기울기)의 <b>정성 대응물</b></td></tr>
+      <tr><td class="c"><b>Q2</b></td><td><b>기존 매핑 기대와의 불일치</b></td>
+        <td>"당연히 엄지를 오른쪽으로 밀면 다음 곡"이라 기대했다가 다른 제스처를 받는 상황. <b>X2 물체(카드 · 칫솔)</b>에서 발생</td></tr>
+      <tr><td class="c"><b>Q3</b></td><td><b>신체적 어려움 · 불안</b></td>
+        <td>고정 조건에서 세트 밖 제스처를 요구받을 때. 물체를 놓칠 것 같다, 작업이 흐트러진다 등</td></tr>
+      <tr><td class="c"><b>Q4</b></td><td><b>명령 불가 안내에 대한 반응</b></td>
+        <td>Z 물체(트레이)에서 Adaptive가 "이전/다음 불가"를 안내할 때. Fixed의 "시도 후 실패"와 어느 쪽이 덜 불쾌한지</td></tr>
+    </tbody>
+  </table>
+  <p>Q1 · Q2는 <b>인지 비용</b> 쪽, Q3는 <b>신체 비용</b> 쪽, Q4는 <b>적응형 고유의 비용</b>이다. 코딩은 연구자 1인이 1차로 하고 독립 코더가 일부를 검증한다 (검증 비율 <span class="tag t-hot">미결</span>).</p>
+</section>
+
+<!-- 07 참가자 · 윤리 -->
+<section id="s7" hidden>
+  <h2>참가자 · 윤리</h2>
+
+  <h3>참가자</h3>
+  <table>
+    <thead><tr><th style="width:24%">항목</th><th>내용</th></tr></thead>
+    <tbody>
+      <tr><td>목표 인원</td><td><b>n = 20</b> (최소선 16)</td></tr>
+      <tr><td>모집 기준</td><td>성인. 양손 사용에 제약이 없고 망치 · 드라이버 작업이 가능한 자</td></tr>
+      <tr><td>제외 기준</td><td>이전 연구 참가자와 비중복</td></tr>
+      <tr><td>수집 정보</td><td>연령, 성별, 주손, 손 크기, 스마트글래스 · 웨어러블 사용 경험, 제스처 입력 경험</td></tr>
+      <tr><td>보상</td><td><span class="tag t-hot">미결</span> — 세션 105분 기준으로 책정</td></tr>
+      <tr><td>중도 탈락</td><td>장비 문제 · 피로로 중단 시 해당 참가자 데이터 전체 제외. 사유 기록</td></tr>
+      <tr><td>데이터 제외</td><td>시스템 장애로 로그가 유실된 시행, 실험자 개입이 있었던 시행</td></tr>
+    </tbody>
+  </table>
+
+  <h3>표본 크기 근거</h3>
+  <p>쌍 비교, 단측 α = .025, 검정력 80%. σ는 가정값이므로 <b>파일럿으로 확인한다.</b></p>
+  <table>
+    <thead><tr><th style="width:30%">지표</th><th class="c">Δ = 5</th><th class="c">Δ = 8</th><th class="c">Δ = 10</th><th class="c">Δ = 12</th></tr></thead>
+    <tbody>
+      <tr><td>SUS (σ<sub>d</sub> ≈ 12)</td><td class="c">45명</td><td class="c"><b>18명</b></td><td class="c">11명</td><td class="c">—</td></tr>
+      <tr><td>TLX 0–100 (σ<sub>d</sub> ≈ 15)</td><td class="c">—</td><td class="c">28명</td><td class="c"><b>18명</b></td><td class="c">12명</td></tr>
+    </tbody>
+  </table>
+  <div class="note">
+    n = 20이면 <b>SUS Δ=8, TLX Δ=10이 한계선</b>이다. 더 엄격한 마진을 원하면 28~45명이 필요하다.<br>
+    시행 단위 지표(명령 성공률, T1)는 조건당 약 <b>1,080건</b>이 쌓이므로 혼합효과 모형에서 충분히 강력하다. <b>비열등 검정이 표본 크기의 구속 조건이다.</b>
+  </div>
+
+  <h3>윤리</h3>
+  <table>
+    <thead><tr><th style="width:24%">항목</th><th>처리</th></tr></thead>
+    <tbody>
+      <tr><td>IRB</td><td>KAIST IRB 승인 후 모집. 망치 · 드라이버 작업 범위와 칫솔 과제 형태는 심의 전 확정 <span class="tag t-hot">미결</span></td></tr>
+      <tr><td>안전 — 공구</td><td>못은 사전에 박아둔 안내 구멍 사용, 보호 장갑 제공, 실험자 상시 배석</td></tr>
+      <tr><td>제스처 강요 금지</td><td><b>고정 조건에서 물리적으로 불가능한 제스처를 강요하지 않는다.</b> "불가능하다고 판단하면 건너뛰기" 안내를 사전에 제공하고, 건너뛴 횟수를 지표로 쓴다</td></tr>
+      <tr><td>중단 권리</td><td>언제든 중단 가능하며 보상에 영향 없음을 사전 · 중간에 고지</td></tr>
+      <tr><td>녹화</td><td>오디오 · 비디오 녹화에 대한 <b>별도 동의</b>. 얼굴 포함 범위와 보관 기간 명시</td></tr>
+      <tr><td>에고센트릭 영상</td><td>글래스 카메라가 실험실 내부만 촬영하도록 배치. 제3자 촬영 방지</td></tr>
+      <tr><td>개인정보</td><td>참가자 ID로만 식별. 이름–ID 대응표는 분리 보관</td></tr>
+      <tr><td>외부 API</td><td>Decisions API로 전송되는 프레임에 참가자 얼굴이 포함되지 않도록 카메라 각도 확인</td></tr>
+      <tr><td>피로</td><td>조건 사이 설문 구간을 휴식으로 활용. 세션 105분 상한</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- 08 미결 -->
+<section id="s8" hidden>
+  <h2>미결 사항</h2>
+  <p>파일럿 또는 별도 결정이 필요한 항목.</p>
+  <table>
+    <thead><tr><th class="c" style="width:6%">#</th><th style="width:32%">항목</th><th>필요한 것</th></tr></thead>
+    <tbody>
+      <tr><td class="c">1</td><td>비열등 마진 (TLX · SUS · T<sub>total</sub>)</td><td>파일럿 σ 측정. <b>사전 등록 후 변경 불가</b></td></tr>
+      <tr><td class="c">2</td><td>지연 1.21 s를 줄일지</td><td>판정 창 축소 또는 조기 확정 검토. T2의 하한을 결정</td></tr>
+      <tr><td class="c">3</td><td>엄지 6채널 라이브 전환</td><td>실기기에서 엄지 유닛만 착용 가능한지 확인</td></tr>
+      <tr><td class="c">4</td><td>분류기 교체 반영 여부</td><td><code>tcn_rx_kdg_hn2_dro</code> 적용 여부 결정</td></tr>
+      <tr><td class="c">5</td><td>드라이버 폴백 제스처</td><td>재생/일시정지를 물체 원으로 할지 "불가"로 할지</td></tr>
+      <tr><td class="c">6</td><td>IRB 범위</td><td>망치 · 드라이버 작업 형태, 칫솔 과제 형태</td></tr>
+      <tr><td class="c">7</td><td>보상 금액</td><td>세션 105분 기준</td></tr>
+      <tr><td class="c">8</td><td>정성 코딩 독립 검증 비율</td><td>전사 분량 확인 후 결정</td></tr>
+      <tr><td class="c">9</td><td>참조선 입력 추가 여부</td><td>글래스 터치패드 등. 세션 길이와 상충</td></tr>
+    </tbody>
+  </table>
+
+  <h3>한계 — 논문에 적어둘 것</h3>
+  <div class="card">
+    <ul>
+      <li><b>HUD의 인과 기여를 분리할 수 없다.</b> 2조건이므로 "범례 덕분에 비열등"은 직접 증명이 아니라 T1 학습 곡선(M1)과 회상 해리(M2)에 기반한 간접 증거다</li>
+      <li><b>반응형 명령이 없다.</b> 시스템이 먼저 요청하는 상황(알림 · 전화)의 부하는 말할 수 없다</li>
+      <li>음악 제어 한 도메인, 물체 9개, 실험실 환경</li>
+      <li>눈추적이 없어 범례 응시를 직접 측정하지 못한다</li>
+      <li>라이브 세트이므로 참가자마다 제공 세트가 다를 수 있다</li>
+      <li>지연 1.21 s가 양 조건에 공통으로 걸려 SUS 절대값을 끌어내린다</li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    Study 3 실험 계획 · 2026-12-08 · 원본 <code>SceneRing_Paper/Study3/study3_plan.md</code>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var tabs = document.querySelectorAll('#tabs button');
+  var secs = document.querySelectorAll('main section');
+  function show(id){
+    secs.forEach(function(s){ s.hidden = (s.id !== id); });
+    tabs.forEach(function(b){ b.classList.toggle('on', b.dataset.t === id); });
+    if(location.hash.slice(1) !== id){ history.replaceState(null,'','#'+id); }
+    window.scrollTo(0,0);
+  }
+  tabs.forEach(function(b){ b.addEventListener('click', function(){ show(b.dataset.t); }); });
+  var h = location.hash.slice(1);
+  if(h && document.getElementById(h)) show(h);
+  document.addEventListener('keydown', function(e){
+    if(e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+    var cur = Array.prototype.findIndex.call(tabs, function(b){ return b.classList.contains('on'); });
+    if(e.key === 'ArrowRight' && cur < tabs.length-1) show(tabs[cur+1].dataset.t);
+    if(e.key === 'ArrowLeft'  && cur > 0)             show(tabs[cur-1].dataset.t);
+  });
+})();
+</script>
+</body>
+</html>
